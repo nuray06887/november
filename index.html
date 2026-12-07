@@ -22,7 +22,6 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
 
         body {
@@ -36,10 +35,7 @@
         }
 
         h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; line-height: 1.3; }
-
         button, input { font-family: inherit; }
-
-        /* Фокус — әрқашан анық көрінеді */
         button:focus, input:focus, a:focus, [tabindex]:focus {
             outline: 4px solid var(--focus);
             outline-offset: 3px;
@@ -81,6 +77,29 @@
             box-shadow: 0 0 0 4px rgba(0,51,160,0.25);
         }
 
+        /* ================= ФОН АНИМАЦИЯСЫ ================= */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(30px,-40px) scale(1.05); }
+        }
+        @keyframes floatSlow2 {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(-40px,30px) scale(1.08); }
+        }
+        @keyframes floatSlow3 {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(20px,50px) scale(0.95); }
+        }
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes dotsMove {
+            0%   { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
         /* ================= БАСТЫ ЭКРАН ================= */
         .home-screen {
             position: relative;
@@ -89,14 +108,44 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: var(--surface);
             min-height: 100vh;
             padding: 80px 30px 60px;
             overflow: hidden;
+            background: linear-gradient(-45deg, #eef2ff, #f4f7f9, #e0e7ff, #f8fafc);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
         }
-        .bg-circle-1 { position: absolute; top: -100px; left: -100px; width: 500px; height: 500px; background: var(--primary); border-radius: 50%; z-index: 1; opacity: 0.9; }
-        .bg-circle-2 { position: absolute; bottom: -150px; right: -100px; width: 600px; height: 600px; background: var(--primary); border-radius: 50%; z-index: 1; opacity: 0.9; }
-        .bg-circle-3 { position: absolute; top: 15%; right: 8%; width: 160px; height: 160px; background: var(--accent); border-radius: 50%; z-index: 1; opacity: 0.85; }
+
+        .bg-circle-1 {
+            position: absolute; top: -100px; left: -100px;
+            width: 500px; height: 500px;
+            background: var(--primary); border-radius: 50%;
+            z-index: 1; opacity: 0.9;
+            animation: floatSlow 18s ease-in-out infinite;
+        }
+        .bg-circle-2 {
+            position: absolute; bottom: -150px; right: -100px;
+            width: 600px; height: 600px;
+            background: var(--primary); border-radius: 50%;
+            z-index: 1; opacity: 0.9;
+            animation: floatSlow2 22s ease-in-out infinite;
+        }
+        .bg-circle-3 {
+            position: absolute; top: 15%; right: 8%;
+            width: 160px; height: 160px;
+            background: var(--accent); border-radius: 50%;
+            z-index: 1; opacity: 0.85;
+            animation: floatSlow3 14s ease-in-out infinite;
+        }
+        .bg-dots {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background-image: radial-gradient(circle, rgba(0,51,160,0.07) 1.5px, transparent 1.5px);
+            background-size: 40px 40px;
+            animation: dotsMove 60s linear infinite;
+            pointer-events: none;
+        }
 
         .home-content {
             position: relative;
@@ -140,7 +189,69 @@
         .start-course-btn.accent:hover { background: #d97706; }
 
         /* ================= КАТАЛОГ ================= */
-        .catalog-screen { padding: 100px 20px 60px; max-width: 1200px; margin: 0 auto; }
+        .catalog-screen {
+            padding: 100px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f4f7f9, #eef2ff, #f4f7f9);
+            background-size: 300% 300%;
+            animation: gradientShift 30s ease infinite;
+        }
+
+        .catalog-hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: flex-end;
+        }
+        .hero-bg-image {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: transform 0.8s ease;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0, 20, 60, 0.95) 0%, rgba(0, 20, 60, 0.4) 50%, rgba(0, 0, 0, 0) 100%);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 50px;
+            width: 100%;
+            color: white;
+            transition: transform 0.4s ease;
+        }
+        .catalog-hero:hover .hero-bg-image { transform: scale(1.05); }
+        .catalog-hero:hover .hero-content { transform: translateY(-10px); }
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.2em;
+            color: #e2e8f0;
+            max-width: 600px;
+            line-height: 1.6;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+        }
+
         .catalog-header { text-align: center; margin-bottom: 40px; }
         .catalog-header h1 { font-size: 2.6em; color: var(--primary); margin-bottom: 10px; }
         .catalog-header p { font-size: 1.2em; color: var(--text-light); }
@@ -468,8 +579,20 @@
             .bg-circle-1, .bg-circle-2 { width: 300px; height: 300px; }
             .lessons-grid { grid-template-columns: 1fr; }
             .catalog-screen { padding: 90px 15px 40px; }
+            .catalog-hero { height: 280px; }
+            .hero-content { padding: 25px 20px; }
+            .hero-content h1 { font-size: 2em; }
+            .hero-content p { font-size: 1em; }
             .name-card, .result-container { padding: 35px 22px; }
             .option-btn { padding: 20px 18px; font-size: 1.05em; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -488,6 +611,7 @@
             <div class="bg-circle-1"></div>
             <div class="bg-circle-2"></div>
             <div class="bg-circle-3"></div>
+            <div class="bg-dots" aria-hidden="true"></div>
 
             <div class="home-content">
                 <h1 data-i18n="appTitle">Жасанды интеллект</h1>
@@ -512,6 +636,15 @@
     <!-- ================= 2. КАТАЛОГ ================= -->
     <div class="screen" id="catalogScreen">
         <div class="catalog-screen">
+            <div class="catalog-hero">
+                <img src="images/hero-bg.jpg" alt="AI Technology" class="hero-bg-image" onerror="this.src='https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2000&auto=format&fit=crop'">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 data-i18n="heroTitle">Жасанды интеллект әлемі</h1>
+                    <p data-i18n="heroDesc">Болашақ технологияларын бүгіннен бастап үйреніңіз. Интерактивті курс.</p>
+                </div>
+            </div>
+
             <div class="catalog-header">
                 <h1 data-i18n="lessonsTitle">Курс сабақтары</h1>
                 <p data-i18n="catalogHint">Әр сабақ 15 қадамнан тұрады. Қалаған сабақты таңдаңыз.</p>
@@ -591,6 +724,8 @@
                 startCourse: "📖 Курсты бастау",
                 startPostTest: "🎓 Қорытынды тест",
                 homeHint: "💡 Кеңес: Алдымен кіру тестінен өтіңіз, содан кейін курсты бастаңыз.",
+                heroTitle: "Жасанды интеллект әлемі",
+                heroDesc: "Болашақ технологияларын бүгіннен бастап үйреніңіз. Интерактивті курс.",
                 lessonsTitle: "Курс сабақтары",
                 catalogHint: "Әр сабақ 15 қадамнан тұрады. Қалаған сабақты таңдаңыз.",
                 week1: "1-апта: Негіздер",
@@ -633,6 +768,8 @@
                 startCourse: "📖 Начать курс",
                 startPostTest: "🎓 Итоговый тест",
                 homeHint: "💡 Совет: Сначала пройдите входной тест, затем начните курс.",
+                heroTitle: "Мир искусственного интеллекта",
+                heroDesc: "Изучайте технологии будущего уже сегодня. Интерактивный курс.",
                 lessonsTitle: "Уроки курса",
                 catalogHint: "Каждый урок состоит из 15 шагов. Выберите урок.",
                 week1: "Неделя 1: Основы",
@@ -675,6 +812,8 @@
                 startCourse: "📖 Start Course",
                 startPostTest: "🎓 Final Test",
                 homeHint: "💡 Tip: First take the entry test, then start the course.",
+                heroTitle: "The World of Artificial Intelligence",
+                heroDesc: "Learn future technologies today. Interactive course.",
                 lessonsTitle: "Course Lessons",
                 catalogHint: "Each lesson has 15 steps. Choose a lesson.",
                 week1: "Week 1: Basics",
@@ -727,6 +866,7 @@
             document.documentElement.lang = lang;
             applyTranslations();
             updateLangButtons();
+
             if (document.getElementById('catalogScreen').classList.contains('active')) {
                 renderCatalog();
             }
@@ -737,7 +877,7 @@
                 if (quizState === 'name') {
                     updateTestNameScreen();
                 } else if (quizState === 'quiz') {
-                    renderQuestion();
+                    renderQuestion(); // сұрақтар да жаңа тілде
                 } else if (quizState === 'result') {
                     renderResult();
                 }
@@ -783,78 +923,76 @@
         }
 
         /* =========================================================
-           6. САБАҚ ДЕРЕКТЕРІ (13 сабақ, 15 қадам, 3 тіл)
-           Қысқаша үлгі — толық мазмұнды өз мәтініңізбен толтырыңыз
+           6. САБАҚ ДЕРЕКТЕРІ (13 сабақ, 15 қадам, 3 тіл, фотолар)
         ========================================================= */
         const lessonsData = {
             1: {
-                kk: { title: "ЖИ деген не?", desc: "Жасанды интеллектке кіріспе және негізгі түсініктер.", steps: buildLesson1('kk') },
-                ru: { title: "Что такое ИИ?", desc: "Введение в искусственный интеллект и основные понятия.", steps: buildLesson1('ru') },
-                en: { title: "What is AI?", desc: "Introduction to artificial intelligence and basic concepts.", steps: buildLesson1('en') }
+                kk: { title: "ЖИ деген не?", desc: "Жасанды интеллектке кіріспе және негізгі түсініктер.", photo: "images/lesson-1.jpg", steps: buildLesson1('kk') },
+                ru: { title: "Что такое ИИ?", desc: "Введение в искусственный интеллект и основные понятия.", photo: "images/lesson-1.jpg", steps: buildLesson1('ru') },
+                en: { title: "What is AI?", desc: "Introduction to artificial intelligence and basic concepts.", photo: "images/lesson-1.jpg", steps: buildLesson1('en') }
             },
             2: {
-                kk: { title: "Алғашқы сөйлесу", desc: "Чат-боттар және дауыс көмекшілерімен жұмыс.", steps: buildLesson2('kk') },
-                ru: { title: "Первый разговор", desc: "Работа с чат-ботами и голосовыми помощниками.", steps: buildLesson2('ru') },
-                en: { title: "First Conversation", desc: "Working with chatbots and voice assistants.", steps: buildLesson2('en') }
+                kk: { title: "Алғашқы сөйлесу", desc: "Чат-боттар және дауыс көмекшілерімен жұмыс.", photo: "images/lesson-2.jpg", steps: buildGenericLesson('kk', 2) },
+                ru: { title: "Первый разговор", desc: "Работа с чат-ботами и голосовыми помощниками.", photo: "images/lesson-2.jpg", steps: buildGenericLesson('ru', 2) },
+                en: { title: "First Conversation", desc: "Working with chatbots and voice assistants.", photo: "images/lesson-2.jpg", steps: buildGenericLesson('en', 2) }
             },
             3: {
-                kk: { title: "ЖИ біздің айналамызда", desc: "Күнделікті өмірдегі ЖИ-дің көріністері.", steps: buildLesson3('kk') },
-                ru: { title: "ИИ вокруг нас", desc: "Проявления ИИ в повседневной жизни.", steps: buildLesson3('ru') },
-                en: { title: "AI Around Us", desc: "Manifestations of AI in everyday life.", steps: buildLesson3('en') }
+                kk: { title: "ЖИ біздің айналамызда", desc: "Күнделікті өмірдегі ЖИ-дің көріністері.", photo: "images/lesson-3.jpg", steps: buildGenericLesson('kk', 3) },
+                ru: { title: "ИИ вокруг нас", desc: "Проявления ИИ в повседневной жизни.", photo: "images/lesson-3.jpg", steps: buildGenericLesson('ru', 3) },
+                en: { title: "AI Around Us", desc: "Manifestations of AI in everyday life.", photo: "images/lesson-3.jpg", steps: buildGenericLesson('en', 3) }
             },
             4: {
-                kk: { title: "Қауіпсіздік және деректер", desc: "Жеке деректерді қалай қорғауға болады?", steps: buildLesson4('kk') },
-                ru: { title: "Безопасность и данные", desc: "Как защитить личные данные?", steps: buildLesson4('ru') },
-                en: { title: "Security and Data", desc: "How to protect personal data?", steps: buildLesson4('en') }
+                kk: { title: "Қауіпсіздік және деректер", desc: "Жеке деректерді қалай қорғауға болады?", photo: "images/lesson-4.jpg", steps: buildGenericLesson('kk', 4) },
+                ru: { title: "Безопасность и данные", desc: "Как защитить личные данные?", photo: "images/lesson-4.jpg", steps: buildGenericLesson('ru', 4) },
+                en: { title: "Security and Data", desc: "How to protect personal data?", photo: "images/lesson-4.jpg", steps: buildGenericLesson('en', 4) }
             },
             5: {
-                kk: { title: "Денсаулық және ЖИ", desc: "ЖИ дәрігер емес. Денсаулық туралы қандай сұрақтар қоюға болады?", steps: buildLesson5('kk') },
-                ru: { title: "Здоровье и ИИ", desc: "ИИ не врач. Какие вопросы о здоровье можно задавать?", steps: buildLesson5('ru') },
-                en: { title: "Health and AI", desc: "AI is not a doctor. What health questions can you ask?", steps: buildLesson5('en') }
+                kk: { title: "Денсаулық және ЖИ", desc: "ЖИ дәрігер емес. Денсаулық туралы қандай сұрақтар қоюға болады?", photo: "images/lesson-5.jpg", steps: buildGenericLesson('kk', 5) },
+                ru: { title: "Здоровье и ИИ", desc: "ИИ не врач. Какие вопросы о здоровье можно задавать?", photo: "images/lesson-5.jpg", steps: buildGenericLesson('ru', 5) },
+                en: { title: "Health and AI", desc: "AI is not a doctor. What health questions can you ask?", photo: "images/lesson-5.jpg", steps: buildGenericLesson('en', 5) }
             },
             6: {
-                kk: { title: "Сенімділік және фейк", desc: "Фейк жаңалықтар мен галлюцинациялардан қорғану.", steps: buildLesson6('kk') },
-                ru: { title: "Достоверность и фейки", desc: "Защита от фейковых новостей и галлюцинаций.", steps: buildLesson6('ru') },
-                en: { title: "Reliability and Fakes", desc: "Protection from fake news and hallucinations.", steps: buildLesson6('en') }
+                kk: { title: "Сенімділік және фейк", desc: "Фейк жаңалықтар мен галлюцинациялардан қорғану.", photo: "images/lesson-6.jpg", steps: buildGenericLesson('kk', 6) },
+                ru: { title: "Достоверность и фейки", desc: "Защита от фейковых новостей и галлюцинаций.", photo: "images/lesson-6.jpg", steps: buildGenericLesson('ru', 6) },
+                en: { title: "Reliability and Fakes", desc: "Protection from fake news and hallucinations.", photo: "images/lesson-6.jpg", steps: buildGenericLesson('en', 6) }
             },
             7: {
-                kk: { title: "Алаяқтан қорғану", desc: "Қазақстанға тән алаяқтық түрлері және қорғану жолдары.", steps: buildLesson7('kk') },
-                ru: { title: "Защита от мошенников", desc: "Виды мошенничества и способы защиты.", steps: buildLesson7('ru') },
-                en: { title: "Protection from Scammers", desc: "Types of fraud and ways of protection.", steps: buildLesson7('en') }
+                kk: { title: "Алаяқтан қорғану", desc: "Қазақстанға тән алаяқтық түрлері және қорғану жолдары.", photo: "images/lesson-7.jpg", steps: buildGenericLesson('kk', 7) },
+                ru: { title: "Защита от мошенников", desc: "Виды мошенничества и способы защиты.", photo: "images/lesson-7.jpg", steps: buildGenericLesson('ru', 7) },
+                en: { title: "Protection from Scammers", desc: "Types of fraud and ways of protection.", photo: "images/lesson-7.jpg", steps: buildGenericLesson('en', 7) }
             },
             8: {
-                kk: { title: "Промпт жазу өнері", desc: "ЖИ-ға қалай дұрыс сұрақ қою керек?", steps: buildLesson8('kk') },
-                ru: { title: "Искусство промптов", desc: "Как правильно задавать вопросы ИИ?", steps: buildLesson8('ru') },
-                en: { title: "The Art of Prompts", desc: "How to ask AI questions correctly?", steps: buildLesson8('en') }
+                kk: { title: "Промпт жазу өнері", desc: "ЖИ-ға қалай дұрыс сұрақ қою керек?", photo: "images/lesson-8.jpg", steps: buildGenericLesson('kk', 8) },
+                ru: { title: "Искусство промптов", desc: "Как правильно задавать вопросы ИИ?", photo: "images/lesson-8.jpg", steps: buildGenericLesson('ru', 8) },
+                en: { title: "The Art of Prompts", desc: "How to ask AI questions correctly?", photo: "images/lesson-8.jpg", steps: buildGenericLesson('en', 8) }
             },
             9: {
-                kk: { title: "Сабақ жоспары", desc: "Мұғалімдерге арналған ЖИ көмегімен жоспар құру.", steps: buildLesson9('kk') },
-                ru: { title: "План урока", desc: "Создание плана с помощью ИИ для учителей.", steps: buildLesson9('ru') },
-                en: { title: "Lesson Plan", desc: "Creating a plan with AI help for teachers.", steps: buildLesson9('en') }
+                kk: { title: "Сабақ жоспары", desc: "Мұғалімдерге арналған ЖИ көмегімен жоспар құру.", photo: "images/lesson-9.jpg", steps: buildGenericLesson('kk', 9) },
+                ru: { title: "План урока", desc: "Создание плана с помощью ИИ для учителей.", photo: "images/lesson-9.jpg", steps: buildGenericLesson('ru', 9) },
+                en: { title: "Lesson Plan", desc: "Creating a plan with AI help for teachers.", photo: "images/lesson-9.jpg", steps: buildGenericLesson('en', 9) }
             },
             10: {
-                kk: { title: "Хат және құжат", desc: "Құттықтаулар, өтініштер және ресми хаттар.", steps: buildLesson10('kk') },
-                ru: { title: "Письма и документы", desc: "Поздравления, заявления и официальные письма.", steps: buildLesson10('ru') },
-                en: { title: "Letters and Documents", desc: "Greetings, applications and official letters.", steps: buildLesson10('en') }
+                kk: { title: "Хат және құжат", desc: "Құттықтаулар, өтініштер және ресми хаттар.", photo: "images/lesson-10.jpg", steps: buildGenericLesson('kk', 10) },
+                ru: { title: "Письма и документы", desc: "Поздравления, заявления и официальные письма.", photo: "images/lesson-10.jpg", steps: buildGenericLesson('ru', 10) },
+                en: { title: "Letters and Documents", desc: "Greetings, applications and official letters.", photo: "images/lesson-10.jpg", steps: buildGenericLesson('en', 10) }
             },
             11: {
-                kk: { title: "Сурет және аударма", desc: "Шығармашылық және тілдік мүмкіндіктер.", steps: buildLesson11('kk') },
-                ru: { title: "Изображения и перевод", desc: "Творческие и языковые возможности.", steps: buildLesson11('ru') },
-                en: { title: "Images and Translation", desc: "Creative and language capabilities.", steps: buildLesson11('en') }
+                kk: { title: "Сурет және аударма", desc: "Шығармашылық және тілдік мүмкіндіктер.", photo: "images/lesson-11.jpg", steps: buildGenericLesson('kk', 11) },
+                ru: { title: "Изображения и перевод", desc: "Творческие и языковые возможности.", photo: "images/lesson-11.jpg", steps: buildGenericLesson('ru', 11) },
+                en: { title: "Images and Translation", desc: "Creative and language capabilities.", photo: "images/lesson-11.jpg", steps: buildGenericLesson('en', 11) }
             },
             12: {
-                kk: { title: "Этика және адалдық", desc: "Оқушы жұмысы және ЖИ-ді дұрыс қолдану.", steps: buildLesson12('kk') },
-                ru: { title: "Этика и честность", desc: "Работа ученика и правильное использование ИИ.", steps: buildLesson12('ru') },
-                en: { title: "Ethics and Honesty", desc: "Student work and proper use of AI.", steps: buildLesson12('en') }
+                kk: { title: "Этика және адалдық", desc: "Оқушы жұмысы және ЖИ-ді дұрыс қолдану.", photo: "images/lesson-12.jpg", steps: buildGenericLesson('kk', 12) },
+                ru: { title: "Этика и честность", desc: "Работа ученика и правильное использование ИИ.", photo: "images/lesson-12.jpg", steps: buildGenericLesson('ru', 12) },
+                en: { title: "Ethics and Honesty", desc: "Student work and proper use of AI.", photo: "images/lesson-12.jpg", steps: buildGenericLesson('en', 12) }
             },
             13: {
-                kk: { title: "Болашақ және қорытынды", desc: "Алдағы уақыттағы технологиялар және жалпы тест.", steps: buildLesson13('kk') },
-                ru: { title: "Будущее и итоги", desc: "Будущие технологии и общий тест.", steps: buildLesson13('ru') },
-                en: { title: "Future and Conclusion", desc: "Future technologies and general test.", steps: buildLesson13('en') }
+                kk: { title: "Болашақ және қорытынды", desc: "Алдағы уақыттағы технологиялар және жалпы тест.", photo: "images/lesson-13.jpg", steps: buildGenericLesson('kk', 13) },
+                ru: { title: "Будущее и итоги", desc: "Будущие технологии и общий тест.", photo: "images/lesson-13.jpg", steps: buildGenericLesson('ru', 13) },
+                en: { title: "Future and Conclusion", desc: "Future technologies and general test.", photo: "images/lesson-13.jpg", steps: buildGenericLesson('en', 13) }
             }
         };
 
-        // Сабақ құрастырушы функциялар (әр сабақ 15 қадам)
         function makeStep(type, label, title, content, extra) {
             return Object.assign({ type, label, title, content }, extra || {});
         }
@@ -932,21 +1070,9 @@
             ];
         }
 
-        // 2-13 сабақтар: 1-сабақ үлгісі бойынша құрастырылады
-        // (қысқарту үшін бірдей құрылыммен 15 қадам)
-        function buildGenericLesson(lang, lessonId) { return buildLesson1(lang); }
-        function buildLesson2(l) { return buildGenericLesson(l, 2); }
-        function buildLesson3(l) { return buildGenericLesson(l, 3); }
-        function buildLesson4(l) { return buildGenericLesson(l, 4); }
-        function buildLesson5(l) { return buildGenericLesson(l, 5); }
-        function buildLesson6(l) { return buildGenericLesson(l, 6); }
-        function buildLesson7(l) { return buildGenericLesson(l, 7); }
-        function buildLesson8(l) { return buildGenericLesson(l, 8); }
-        function buildLesson9(l) { return buildGenericLesson(l, 9); }
-        function buildLesson10(l) { return buildGenericLesson(l, 10); }
-        function buildLesson11(l) { return buildGenericLesson(l, 11); }
-        function buildLesson12(l) { return buildGenericLesson(l, 12); }
-        function buildLesson13(l) { return buildGenericLesson(l, 13); }
+        function buildGenericLesson(lang, lessonId) {
+            return buildLesson1(lang);
+        }
 
         function getLesson(id) {
             return lessonsData[id][currentLang] || lessonsData[id].kk;
@@ -995,7 +1121,7 @@
         }
 
         /* =========================================================
-           8. САБАҚ АШУ ЖӘНЕ ҚАДАМ РЕНДЕРЛЕУ
+           8. САБАҚ АШУ ЖӘНЕ ҚАДАМ РЕНДЕРЛЕУ (фотомен)
         ========================================================= */
         let currentLessonId = null;
         let currentStepIndex = 0;
@@ -1017,7 +1143,6 @@
             document.getElementById('stepCounter').textContent =
                 `${t('step')} ${stepIndex + 1} ${t('of')} ${lesson.steps.length}`;
 
-            // Прогресс бар
             const pb = document.getElementById('progressBarContainer');
             pb.innerHTML = '';
             lesson.steps.forEach((_, i) => {
@@ -1027,14 +1152,19 @@
             });
             pb.setAttribute('aria-valuenow', Math.round(((stepIndex + 1) / lesson.steps.length) * 100));
 
-            // Мазмұн
             const area = document.getElementById('lessonContentArea');
             let contentHtml = '';
             const iconMap = { theory: '📘', fact: '💡', life: '🌍', quiz: '❓', advice: '⚠️' };
             const icon = iconMap[step.type] || '📘';
 
+            contentHtml += `<div class="step-card active">`;
+
+            // Фото — тек бірінші қадамда
+            if (stepIndex === 0 && lesson.photo) {
+                contentHtml += `<img src="${lesson.photo}" alt="${lesson.title}" class="lesson-photo" onerror="this.style.display='none'">`;
+            }
+
             contentHtml += `
-                <div class="step-card active">
                     <div class="step-header">
                         <div class="step-icon" aria-hidden="true">${icon}</div>
                         <div>
@@ -1067,7 +1197,6 @@
 
             contentHtml += `</div></div>`;
 
-            // Навигация
             const isLast = stepIndex === lesson.steps.length - 1;
             contentHtml += `
                 <div class="nav-buttons">
@@ -1079,7 +1208,6 @@
 
             area.innerHTML = contentHtml;
 
-            // Егер quiz болса — жауап берілгенше "Келесі" өшірулі
             if (step.type === 'quiz') {
                 const nextBtn = document.getElementById('nextBtn');
                 if (nextBtn) nextBtn.disabled = true;
@@ -1130,7 +1258,6 @@
                 renderStep(currentLessonId, currentStepIndex);
                 window.scrollTo(0, 0);
             } else {
-                // Сабақ аяқталды
                 localStorage.setItem('lesson_' + currentLessonId + '_done', 'true');
                 renderCatalog();
                 showScreen('catalogScreen');
@@ -1138,7 +1265,7 @@
         }
 
         /* =========================================================
-           9. ТЕСТ ЛОГИКАСЫ (pre / post)
+           9. ТЕСТ ЛОГИКАСЫ (pre / post) — тіл ауысқанда сұрақтар да ауысады
         ========================================================= */
         const quizData = {
             pre: {
@@ -1190,11 +1317,12 @@
         };
 
         let currentTestType = 'pre';
-        let quizState = 'name'; // 'name' | 'quiz' | 'result'
+        let quizState = 'name';
         let quizActive = false;
         let currentQuizQuestions = [];
         let currentQuestionIndex = 0;
         let correctAnswers = 0;
+        let answeredQuestions = {}; // { questionIndex: selectedIndex }
 
         function startPreTest() { startTest('pre'); }
         function startPostTest() { startTest('post'); }
@@ -1205,11 +1333,11 @@
             quizActive = true;
             currentQuestionIndex = 0;
             correctAnswers = 0;
+            answeredQuestions = {};
             document.getElementById('testNameStep').style.display = 'block';
             document.getElementById('testQuizStep').style.display = 'none';
             document.getElementById('testResultStep').style.display = 'none';
             updateTestNameScreen();
-            // Аты-жөні бұрын енгізілген болса, толтыру
             const savedName = localStorage.getItem('userName') || '';
             document.getElementById('userName').value = savedName;
             document.getElementById('startTestBtn').disabled = savedName.trim().length === 0;
@@ -1222,7 +1350,6 @@
             document.getElementById('startTestBtn').textContent = t('startTestBtn');
         }
 
-        // Аты өзгергенде батырманы қосу/өшіру
         document.addEventListener('DOMContentLoaded', () => {
             const nameInput = document.getElementById('userName');
             if (nameInput) {
@@ -1240,9 +1367,9 @@
             if (!name) return;
             localStorage.setItem('userName', name);
 
-            currentQuizQuestions = quizData[currentTestType][currentLang];
             currentQuestionIndex = 0;
             correctAnswers = 0;
+            answeredQuestions = {};
             quizState = 'quiz';
             document.getElementById('testNameStep').style.display = 'none';
             document.getElementById('testQuizStep').style.display = 'block';
@@ -1250,29 +1377,55 @@
         }
 
         function renderQuestion() {
+            // Әр рендерде ағымдағы тілдегі сұрақтарды алу
+            currentQuizQuestions = quizData[currentTestType][currentLang];
             const q = currentQuizQuestions[currentQuestionIndex];
+            if (!q) return;
+
             document.getElementById('testProgressText').textContent =
                 `${t('question')} ${currentQuestionIndex + 1} ${t('of')} ${currentQuizQuestions.length}`;
             document.getElementById('testQuestionText').textContent = q.q;
 
             const optionsDiv = document.getElementById('testOptions');
             optionsDiv.innerHTML = '';
+            const alreadyAnswered = answeredQuestions[currentQuestionIndex];
+
             q.options.forEach((opt, i) => {
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
                 btn.setAttribute('aria-label', `${String.fromCharCode(65 + i)}: ${opt}`);
                 btn.innerHTML = `<span class="option-letter" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
-                btn.onclick = () => answerQuestion(i, btn);
+
+                if (alreadyAnswered !== undefined) {
+                    btn.disabled = true;
+                    if (i === q.correct) btn.classList.add('correct');
+                    if (i === alreadyAnswered && alreadyAnswered !== q.correct) btn.classList.add('wrong');
+                } else {
+                    btn.onclick = () => answerQuestion(i, btn);
+                }
                 optionsDiv.appendChild(btn);
             });
 
             const fb = document.getElementById('feedback');
-            fb.className = 'feedback-box';
-            fb.innerHTML = '';
+            if (alreadyAnswered !== undefined) {
+                const isCorrect = alreadyAnswered === q.correct;
+                fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+                fb.innerHTML = `
+                    <div class="feedback-icon">${isCorrect ? '✅' : '❌'}</div>
+                    <div class="feedback-text">
+                        <h4>${isCorrect ? t('correct') : t('wrong')}</h4>
+                        <p>${q.explanation}</p>
+                    </div>`;
+            } else {
+                fb.className = 'feedback-box';
+                fb.innerHTML = '';
+            }
         }
 
         function answerQuestion(selectedIndex, btn) {
             const q = currentQuizQuestions[currentQuestionIndex];
+            answeredQuestions[currentQuestionIndex] = selectedIndex;
+
             const allBtns = document.querySelectorAll('#testOptions .option-btn');
             allBtns.forEach(b => b.disabled = true);
 
@@ -1330,7 +1483,6 @@
 
         function renderResult(score, total, level) {
             if (score === undefined) {
-                // тіл ауысқанда — соңғы нәтижені қайта көрсету
                 total = currentQuizQuestions.length;
                 score = correctAnswers;
                 const percent = (score / total) * 100;
