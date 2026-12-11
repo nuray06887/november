@@ -41,7 +41,7 @@ button:focus, input:focus, a:focus, [tabindex]:focus {
     overflow: hidden;
     background: linear-gradient(-45deg, #eef2ff, #f4f7f9, #e0e7ff, #f8fafc);
     background-size: 400% 400%;
-    animation: gradientShift 25s ease infinite;
+    animation: gradientShift 15s ease infinite;
 }
 .screen.active { display: block; }
 
@@ -58,7 +58,7 @@ button:focus, input:focus, a:focus, [tabindex]:focus {
     width: 500px; height: 500px;
     background: var(--primary); border-radius: 50%;
     opacity: 0.9;
-    animation: floatSlow 18s ease-in-out infinite;
+    animation: floatSlow 8s ease-in-out infinite;
 }
 .screen-bg .bg-circle-2 {
     position: absolute;
@@ -66,7 +66,7 @@ button:focus, input:focus, a:focus, [tabindex]:focus {
     width: 600px; height: 600px;
     background: var(--primary); border-radius: 50%;
     opacity: 0.9;
-    animation: floatSlow2 22s ease-in-out infinite;
+    animation: floatSlow2 10s ease-in-out infinite;
 }
 .screen-bg .bg-circle-3 {
     position: absolute;
@@ -74,14 +74,14 @@ button:focus, input:focus, a:focus, [tabindex]:focus {
     width: 160px; height: 160px;
     background: var(--accent); border-radius: 50%;
     opacity: 0.85;
-    animation: floatSlow3 14s ease-in-out infinite;
+    animation: floatSlow3 6s ease-in-out infinite;
 }
 .screen-bg .bg-dots {
     position: absolute;
     inset: 0;
     background-image: radial-gradient(circle, rgba(0,51,160,0.07) 1.5px, transparent 1.5px);
     background-size: 40px 40px;
-    animation: dotsMove 60s linear infinite;
+    animation: dotsMove 20s linear infinite;
 }
 
 /* Мазмұн фонның үстінде */
