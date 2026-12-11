@@ -95,6 +95,16 @@
         .speak-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 1em; font-weight: 700; background: #e0e7ff; color: var(--primary); border: 2px solid var(--primary); border-radius: 50px; cursor: pointer; margin-bottom: 20px; transition: all 0.2s; }
         .speak-btn:hover { background: var(--primary); color: white; }
 
+        /* --- ДАУЫС ОҚЫҒАНДАҒЫ СӨЗДІ ЕРЕКШЕЛЕУ --- */
+        span.word-highlight {
+            background-color: #ffeb3b !important;
+            color: #000000 !important;
+            border-radius: 4px;
+            padding: 0 4px;
+            box-shadow: 0 0 5px rgba(255, 235, 59, 0.8);
+            transition: background-color 0.1s;
+        }
+
         /* ================= АНИМАЦИЯЛАР ================= */
         @keyframes floatSlow { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-40px) scale(1.05); } }
         @keyframes floatSlow2 { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px,30px) scale(1.08); } }
@@ -119,15 +129,7 @@
         /* ================= КАТАЛОГ ================= */
         .catalog-screen { padding: 60px 20px 60px; max-width: 1200px; margin: 0 auto; }
         
-        /* ЛОГОТИП СТИЛІ (Баннердің сыртында) */
-        .hero-logo-top {
-            display: block;
-            height: 100px; /* Логотиптің үлкендігі */
-            width: auto;
-            margin-bottom: 20px; /* Логотип пен баннердің арасы */
-            margin-left: 10px; /* Сол жақ шеттен сәл шегіндіру */
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15)); /* Жеңіл көлеңке */
-        }
+        .hero-logo-top { display: block; height: 100px; width: auto; margin-bottom: 20px; margin-left: 10px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15)); }
 
         .catalog-hero {
             position: relative; width: 100%; height: 400px; border-radius: 24px;
@@ -266,35 +268,92 @@
         .nav-btn.next.finish { background: #b45309; }
         .nav-btn.next.finish:hover { background: #d97706; }
 
-        /* ================= АДАПТИВТІЛІК ================= */
+        /* ================= АДАПТИВТІЛІК (ТЕЛЕФОНҒА АРНАЛҒАН) ================= */
         @media (max-width: 768px) {
-            body { font-size: 20px; }
-            .lang-switcher { top: 10px; right: 10px; padding: 6px; gap: 6px; }
-            .lang-btn { padding: 12px 14px; font-size: 1em; min-width: 68px; }
-            .access-panel { top: auto; bottom: 10px; right: 10px; flex-direction: row; flex-wrap: wrap; max-width: calc(100vw - 20px); }
-            .access-btn { min-width: auto; padding: 10px 12px; font-size: 0.95em; }
-            .home-content { padding: 35px 22px; }
-            .home-screen h1 { font-size: 2.2em; }
-            .home-screen .subtitle { font-size: 1.2em; }
-            .start-course-btn { font-size: 1.2em; padding: 22px 30px; }
-            .step-card { padding: 30px 22px; }
-            .step-title { font-size: 1.6em; }
-            .lesson-photo { height: 250px; }
-            .course-header { padding: 15px 18px; }
-            .nav-btn { padding: 16px 24px; font-size: 1em; }
-            .screen-bg .bg-circle-1, .screen-bg .bg-circle-2 { width: 300px; height: 300px; }
-            .lessons-grid { grid-template-columns: 1fr; }
-            .catalog-screen { padding: 90px 15px 40px; }
-            .catalog-hero { height: 280px; }
-            .hero-logo-top { height: 70px; margin-bottom: 15px; } /* Мобильде логотип кішірейеді */
-            .hero-content { padding: 25px 20px; }
-            .hero-content h1 { font-size: 2em; }
-            .hero-content p { font-size: 1em; }
-            .name-card, .result-container { padding: 35px 22px; }
-            .option-btn { padding: 20px 18px; font-size: 1.05em; }
-            body.zoom-125 { font-size: 24px; }
-            body.zoom-150 { font-size: 28px; }
-            body.zoom-200 { font-size: 36px; }
+            body { font-size: 18px; line-height: 1.7; }
+            
+            /* Тіл батырмаларын кішірейту және ыңғайлы қылу */
+            .lang-switcher { top: 10px; right: 10px; left: 10px; justify-content: center; padding: 8px; gap: 8px; }
+            .lang-btn { padding: 10px 15px; font-size: 0.9em; min-width: 60px; flex: 1; }
+            
+            /* Қолжетімділік панелін төменге жылжыту */
+            .access-panel { top: auto; bottom: 10px; right: 10px; left: 10px; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 8px; gap: 8px; }
+            .access-btn { min-width: auto; padding: 10px; font-size: 0.85em; flex: 1; justify-content: center; }
+            
+            /* Негізгі бет */
+            .home-screen { padding: 100px 15px 80px; }
+            .home-content { padding: 30px 20px; border-radius: 20px; }
+            .home-screen h1 { font-size: 2em; }
+            .home-screen .subtitle { font-size: 1.1em; }
+            .start-course-btn { font-size: 1.1em; padding: 18px 20px; width: 100%; }
+            .home-buttons { width: 100%; }
+            
+            /* Каталог беті */
+            .catalog-screen { padding: 100px 15px 80px; }
+            .hero-logo-top { height: 60px; margin: 0 auto 15px auto; display: block; }
+            .catalog-hero { height: 220px; border-radius: 16px; }
+            .hero-content { padding: 20px 15px; }
+            .hero-content h1 { font-size: 1.6em; }
+            .hero-content p { font-size: 0.9em; }
+            .catalog-header h1 { font-size: 1.8em; }
+            .catalog-header p { font-size: 1em; }
+            .week-title { font-size: 1.4em; margin: 30px 0 15px; }
+            .lessons-grid { grid-template-columns: 1fr; gap: 15px; }
+            .lesson-card { padding: 20px; }
+            .card-title { font-size: 1.2em; }
+            .card-desc { font-size: 0.95em; }
+            
+            /* Сабақ іші */
+            .course-body { padding: 20px 15px 100px; }
+            .step-card { padding: 25px 15px; border-radius: 16px; }
+            .step-header { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+            .step-icon { width: 50px; height: 50px; border-radius: 12px; }
+            .step-icon svg { width: 24px; height: 24px; }
+            .step-title { font-size: 1.4em; }
+            .step-content p, .step-content li { font-size: 1.05em; margin-bottom: 15px; }
+            .lesson-photo { height: 180px; margin-bottom: 20px; }
+            .fact-box, .advice-box { padding: 15px; flex-direction: column; gap: 10px; }
+            .fact-icon svg, .advice-icon svg { width: 30px; height: 30px; }
+            .fact-content p, .advice-content p { font-size: 1em; }
+            
+            /* Навигация батырмалары */
+            .nav-buttons { flex-direction: column; gap: 15px; margin-top: 30px; padding-top: 20px; }
+            .nav-btn { width: 100%; justify-content: center; padding: 15px 20px; font-size: 1em; }
+            .course-header { padding: 15px; gap: 10px; }
+            .header-top { flex-direction: column; align-items: flex-start; font-size: 0.9em; gap: 10px; }
+            .back-btn { width: 100%; justify-content: center; }
+            
+            /* Тест */
+            .test-container { padding: 100px 15px 80px; margin: 0 auto; }
+            .name-card { padding: 30px 20px; border-radius: 20px; }
+            .name-card h1 { font-size: 1.6em; }
+            .name-card p { font-size: 1em; }
+            .name-input { font-size: 1em; padding: 15px; }
+            .start-btn { font-size: 1.1em; padding: 18px; }
+            .question-title { font-size: 1.3em; margin-bottom: 20px; }
+            .option-btn { flex-direction: column; align-items: flex-start; gap: 10px; padding: 15px; font-size: 1em; }
+            .option-letter { width: 35px; height: 35px; font-size: 0.9em; border-radius: 8px; }
+            
+            /* Нәтиже */
+            .result-container { padding: 30px 20px; border-radius: 20px; }
+            .result-title { font-size: 1.6em; }
+            .result-score { font-size: 1.3em; }
+            .result-desc { font-size: 1em; }
+            
+            /* Масштабтау режимдері телефонда */
+            body.zoom-125 { font-size: 22px; }
+            body.zoom-150 { font-size: 26px; }
+            body.zoom-200 { font-size: 32px; }
+        }
+
+        /* Өте кішкентай телефондар үшін (iPhone SE т.б.) */
+        @media (max-width: 380px) {
+            body { font-size: 16px; }
+            .lang-btn { font-size: 0.8em; padding: 8px 10px; }
+            .access-btn { font-size: 0.75em; padding: 8px; }
+            .hero-content h1 { font-size: 1.3em; }
+            .step-title { font-size: 1.2em; }
+            .question-title { font-size: 1.1em; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -372,8 +431,6 @@
         </div>
 
         <div class="catalog-screen">
-            
-            <!-- ЛОГОТИП ЕНДІ БАННЕРДІҢ СЫРТЫНДА, ҮСТІҢГІ ЖАҒЫНДА -->
             <img src="images/logo.png" alt="Аманжолов атындағы ШҚУ логотипі" class="hero-logo-top" onerror="this.style.display='none'">
 
             <div class="catalog-hero">
@@ -1016,14 +1073,90 @@
             document.getElementById('speakLabel').textContent = autoSpeak ? t('speakOn') : t('speakOff');
             document.getElementById('speakToggleBtn').classList.toggle('active', autoSpeak);
         }
+
+        // --- ЖАҢА ДАУЫС ФУНКЦИЯСЫ (Сөзді ерекшелеумен) ---
+        let currentUtterance = null;
+
         function speakText(text) {
             if (!window.speechSynthesis || !text) return;
             window.speechSynthesis.cancel();
+            
+            // Барлық ескі ерекшеліктерді тазалау
+            document.querySelectorAll('.word-highlight').forEach(el => {
+                el.classList.remove('word-highlight');
+            });
+
             const utterance = new SpeechSynthesisUtterance(text);
             const langMap = { kk: 'kk-KZ', ru: 'ru-RU', en: 'en-US' };
-            utterance.lang = langMap[currentLang] || 'kk-KZ'; utterance.rate = 0.9;
+            utterance.lang = langMap[currentLang] || 'kk-KZ'; 
+            utterance.rate = 0.9;
+
+            // Дауыс қай сөзді оқып жатқанын ұстап алу
+            utterance.onboundary = function(event) {
+                if (event.name === 'word') {
+                    const charIndex = event.charIndex;
+                    
+                    // Барлық бұрынғы ерекшеліктерді өшіру
+                    document.querySelectorAll('.word-highlight').forEach(el => {
+                        el.classList.remove('word-highlight');
+                    });
+
+                    // Текст түйіндерін тауып, дұрыс сөзді ерекшелеу
+                    highlightTextInDOM(charIndex, event.charLength || 5);
+                }
+            };
+
+            currentUtterance = utterance;
             window.speechSynthesis.speak(utterance);
         }
+
+        // DOM ағашын аралап, нақты сөзді табу функциясы
+        function highlightTextInDOM(startIndex, length) {
+            let currentCharCount = 0;
+            let targetNode = null;
+            let localStartIndex = 0;
+            let localEndIndex = 0;
+
+            const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode: function(node) {
+                    if (node.parentNode.nodeName === 'SCRIPT' || node.parentNode.nodeName === 'STYLE') return NodeFilter.FILTER_REJECT;
+                    if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            }, false);
+
+            let node;
+            while (node = walk.nextNode()) {
+                const nodeLength = node.nodeValue.length;
+                if (currentCharCount + nodeLength >= startIndex) {
+                    targetNode = node;
+                    localStartIndex = startIndex - currentCharCount;
+                    localEndIndex = Math.min(localStartIndex + length, nodeLength);
+                    break;
+                }
+                currentCharCount += nodeLength;
+            }
+
+            if (targetNode) {
+                try {
+                    const range = document.createRange();
+                    let wordEnd = localStartIndex;
+                    while (wordEnd < targetNode.nodeValue.length && !/\s/.test(targetNode.nodeValue[wordEnd])) {
+                        wordEnd++;
+                    }
+
+                    range.setStart(targetNode, localStartIndex);
+                    range.setEnd(targetNode, wordEnd);
+
+                    const span = document.createElement('span');
+                    span.className = 'word-highlight';
+                    range.surroundContents(span);
+                } catch (e) {
+                    console.warn("Сөзді ерекшелеу мүмкін болмады", e);
+                }
+            }
+        }
+
         function addSpeakButtons() {
             const stepContent = document.querySelector('.step-card.active .step-content');
             if (stepContent && !stepContent.querySelector('.speak-btn')) {
