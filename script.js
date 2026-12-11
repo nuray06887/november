@@ -4,7 +4,7 @@
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqLhqKW6UHD9NoxFUGVf_FkKtl2M8rjdogor8kxFbq1JIrf8i-phRnj3toVyhRnuqD/exec";
 
 /* =========================================================
-   2. SVG ИКОНКАЛАР (эмодзи орнына)
+   2. SVG ИКОНКАЛАР
    ========================================================= */
 const ICONS = {
     book: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
@@ -21,12 +21,11 @@ const ICONS = {
     quiz: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
     advice: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
     bulb: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>`,
-    globe: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`,
-    warning: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+    globe: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
 };
 
 /* =========================================================
-   3. i18n — БАРЛЫҚ МӘТІНДЕР
+   3. i18n
    ========================================================= */
 const i18n = {
     kk: {
@@ -256,7 +255,7 @@ function getUserId() {
 }
 
 /* =========================================================
-   7. САБАҚ ДЕРЕКТЕРІ (13 сабақ, 15 қадам, 3 тіл, фотолар)
+   7. САБАҚ ДЕРЕКТЕРІ
    ========================================================= */
 const lessonsData = {
     1: {
@@ -412,7 +411,7 @@ function getLesson(id) {
 }
 
 /* =========================================================
-   8. КАТАЛОГ РЕНДЕРЛЕУ
+   8. КАТАЛОГ
    ========================================================= */
 function renderCatalog() {
     const container = document.getElementById('lessonsContainer');
@@ -455,7 +454,7 @@ function resetLesson(e, id) {
 }
 
 /* =========================================================
-   9. САБАҚ АШУ ЖӘНЕ ҚАДАМ РЕНДЕРЛЕУ (фотомен)
+   9. САБАҚ
    ========================================================= */
 let currentLessonId = null;
 let currentStepIndex = 0;
@@ -613,7 +612,7 @@ function nextStep() {
 }
 
 /* =========================================================
-   10. ТЕСТ ЛОГИКАСЫ (pre / post) — тіл ауысқанда сұрақтар да ауысады
+   10. ТЕСТ
    ========================================================= */
 const quizData = {
     pre: {
@@ -886,9 +885,8 @@ function sendToSheets(data) {
 }
 
 /* =========================================================
-   11. ҚОЛЖЕТІМДІЛІК: ЛУПА, ДАЛЬТОНИК, ДАУЫС
+   11. ҚОЛЖЕТІМДІЛІК
    ========================================================= */
-
 const zoomLevels = [1, 1.25, 1.5, 2];
 let currentZoomIndex = parseInt(localStorage.getItem('zoomIndex') || '0', 10);
 
