@@ -4,16 +4,38 @@
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqLhqKW6UHD9NoxFUGVf_FkKtl2M8rjdogor8kxFbq1JIrf8i-phRnj3toVyhRnuqD/exec";
 
 /* =========================================================
-   2. i18n — БАРЛЫҚ МӘТІНДЕР
+   2. SVG ИКОНКАЛАР (эмодзи орнына)
+   ========================================================= */
+const ICONS = {
+    book: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+    close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+    check: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+    cross: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+    speaker: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px; margin-right:6px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>`,
+    trophy: `<svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg>`,
+    thumbs: `<svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>`,
+    bookBig: `<svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+    theory: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+    fact: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>`,
+    life: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`,
+    quiz: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+    advice: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+    bulb: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>`,
+    globe: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`,
+    warning: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+};
+
+/* =========================================================
+   3. i18n — БАРЛЫҚ МӘТІНДЕР
    ========================================================= */
 const i18n = {
     kk: {
         appTitle: "Жасанды интеллект",
         subtitle: "Зейнеткерлерге арналған курс",
-        startPreTest: "📝 Кіру тесті",
-        startCourse: "📖 Курсты бастау",
-        startPostTest: "🎓 Қорытынды тест",
-        homeHint: "💡 Кеңес: Алдымен кіру тестінен өтіңіз, содан кейін курсты бастаңыз.",
+        startPreTest: "Кіру тесті",
+        startCourse: "Курсты бастау",
+        startPostTest: "Қорытынды тест",
+        homeHint: "Кеңес: Алдымен кіру тестінен өтіңіз, содан кейін курсты бастаңыз.",
         heroTitle: "Жасанды интеллект әлемі",
         heroDesc: "Болашақ технологияларын бүгіннен бастап үйреніңіз. Интерактивті курс.",
         lessonsTitle: "Курс сабақтары",
@@ -37,13 +59,13 @@ const i18n = {
         correct: "Дұрыс!",
         wrong: "Қате",
         testDone: "Тест аяқталды!",
-        resultSent: "✅ Нәтижеңіз мұғалімге жіберілді!",
+        resultSent: "Нәтижеңіз мұғалімге жіберілді!",
         levelBeginner: "Бастауыш деңгей",
         levelIntermediate: "Орта деңгей",
         levelAdvanced: "Жоғары деңгей",
-        backToHome: "🏠 Басты экранға",
-        goToCourse: "📖 Курсқа өту",
-        retakeTest: "🔄 Тестті қайта тапсыру",
+        backToHome: "Басты экранға",
+        goToCourse: "Курсқа өту",
+        retakeTest: "Тестті қайта тапсыру",
         preTestTitle: "Кіру тесті",
         preTestSubtitle: "Бұл тест сіздің бастапқы деңгейіңізді анықтайды",
         postTestTitle: "Қорытынды тест",
@@ -60,10 +82,10 @@ const i18n = {
     ru: {
         appTitle: "Искусственный интеллект",
         subtitle: "Курс для пенсионеров",
-        startPreTest: "📝 Входной тест",
-        startCourse: "📖 Начать курс",
-        startPostTest: "🎓 Итоговый тест",
-        homeHint: "💡 Совет: Сначала пройдите входной тест, затем начните курс.",
+        startPreTest: "Входной тест",
+        startCourse: "Начать курс",
+        startPostTest: "Итоговый тест",
+        homeHint: "Совет: Сначала пройдите входной тест, затем начните курс.",
         heroTitle: "Мир искусственного интеллекта",
         heroDesc: "Изучайте технологии будущего уже сегодня. Интерактивный курс.",
         lessonsTitle: "Уроки курса",
@@ -87,13 +109,13 @@ const i18n = {
         correct: "Правильно!",
         wrong: "Неправильно",
         testDone: "Тест завершён!",
-        resultSent: "✅ Ваш результат отправлен учителю!",
+        resultSent: "Ваш результат отправлен учителю!",
         levelBeginner: "Начальный уровень",
         levelIntermediate: "Средний уровень",
         levelAdvanced: "Высокий уровень",
-        backToHome: "🏠 На главную",
-        goToCourse: "📖 Перейти к курсу",
-        retakeTest: "🔄 Пройти тест заново",
+        backToHome: "На главную",
+        goToCourse: "Перейти к курсу",
+        retakeTest: "Пройти тест заново",
         preTestTitle: "Входной тест",
         preTestSubtitle: "Этот тест определит ваш начальный уровень",
         postTestTitle: "Итоговый тест",
@@ -110,10 +132,10 @@ const i18n = {
     en: {
         appTitle: "Artificial Intelligence",
         subtitle: "Course for Seniors",
-        startPreTest: "📝 Entry Test",
-        startCourse: "📖 Start Course",
-        startPostTest: "🎓 Final Test",
-        homeHint: "💡 Tip: First take the entry test, then start the course.",
+        startPreTest: "Entry Test",
+        startCourse: "Start Course",
+        startPostTest: "Final Test",
+        homeHint: "Tip: First take the entry test, then start the course.",
         heroTitle: "The World of Artificial Intelligence",
         heroDesc: "Learn future technologies today. Interactive course.",
         lessonsTitle: "Course Lessons",
@@ -137,13 +159,13 @@ const i18n = {
         correct: "Correct!",
         wrong: "Wrong",
         testDone: "Test completed!",
-        resultSent: "✅ Your result has been sent to the teacher!",
+        resultSent: "Your result has been sent to the teacher!",
         levelBeginner: "Beginner level",
         levelIntermediate: "Intermediate level",
         levelAdvanced: "Advanced level",
-        backToHome: "🏠 Home",
-        goToCourse: "📖 Go to Course",
-        retakeTest: "🔄 Retake Test",
+        backToHome: "Home",
+        goToCourse: "Go to Course",
+        retakeTest: "Retake Test",
         preTestTitle: "Entry Test",
         preTestSubtitle: "This test will determine your starting level",
         postTestTitle: "Final Test",
@@ -160,7 +182,7 @@ const i18n = {
 };
 
 /* =========================================================
-   3. ТІЛ ЛОГИКАСЫ
+   4. ТІЛ ЛОГИКАСЫ
    ========================================================= */
 let currentLang = localStorage.getItem('lang') || 'kk';
 
@@ -212,7 +234,7 @@ function applyTranslations() {
 }
 
 /* =========================================================
-   4. ЭКРАН АУЫСТЫРУ
+   5. ЭКРАН АУЫСТЫРУ
    ========================================================= */
 function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -222,7 +244,7 @@ function showScreen(id) {
 }
 
 /* =========================================================
-   5. ПАЙДАЛАНУШЫ ID
+   6. ПАЙДАЛАНУШЫ ID
    ========================================================= */
 function getUserId() {
     let id = localStorage.getItem('userId');
@@ -234,7 +256,7 @@ function getUserId() {
 }
 
 /* =========================================================
-   6. САБАҚ ДЕРЕКТЕРІ (13 сабақ, 15 қадам, 3 тіл, фотолар)
+   7. САБАҚ ДЕРЕКТЕРІ (13 сабақ, 15 қадам, 3 тіл, фотолар)
    ========================================================= */
 const lessonsData = {
     1: {
@@ -390,7 +412,7 @@ function getLesson(id) {
 }
 
 /* =========================================================
-   7. КАТАЛОГ РЕНДЕРЛЕУ
+   8. КАТАЛОГ РЕНДЕРЛЕУ
    ========================================================= */
 function renderCatalog() {
     const container = document.getElementById('lessonsContainer');
@@ -407,14 +429,14 @@ function renderCatalog() {
             const isDone = localStorage.getItem('lesson_' + id + '_done') === 'true';
             html += `
                 <div class="lesson-card ${isDone ? 'completed' : ''}" id="card-${id}" onclick="openLesson(${id})" role="button" tabindex="0" aria-label="${t('lesson')} ${id}: ${lesson.title}">
-                    <div class="card-tag">📖 ${t('lesson')} ${id}</div>
+                    <div class="card-tag">${ICONS.book} ${t('lesson')} ${id}</div>
                     <div class="card-title">${lesson.title}</div>
                     <div class="card-desc">${lesson.desc}</div>
                     <div class="card-footer">
                         <div class="card-author"><div class="author-avatar">AI</div> AI</div>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <div class="card-badge">${lesson.steps.length} ${t('steps')}</div>
-                            <button class="reset-card-btn" onclick="resetLesson(event, ${id})" title="${t('resetLesson')}" aria-label="${t('resetLesson')}">✕</button>
+                            <button class="reset-card-btn" onclick="resetLesson(event, ${id})" title="${t('resetLesson')}" aria-label="${t('resetLesson')}">${ICONS.close}</button>
                         </div>
                     </div>
                 </div>`;
@@ -433,7 +455,7 @@ function resetLesson(e, id) {
 }
 
 /* =========================================================
-   8. САБАҚ АШУ ЖӘНЕ ҚАДАМ РЕНДЕРЛЕУ (фотомен)
+   9. САБАҚ АШУ ЖӘНЕ ҚАДАМ РЕНДЕРЛЕУ (фотомен)
    ========================================================= */
 let currentLessonId = null;
 let currentStepIndex = 0;
@@ -466,8 +488,14 @@ function renderStep(lessonId, stepIndex) {
 
     const area = document.getElementById('lessonContentArea');
     let contentHtml = '';
-    const iconMap = { theory: '📘', fact: '💡', life: '🌍', quiz: '❓', advice: '⚠️' };
-    const icon = iconMap[step.type] || '📘';
+    const iconMap = {
+        theory: ICONS.theory,
+        fact: ICONS.fact,
+        life: ICONS.life,
+        quiz: ICONS.quiz,
+        advice: ICONS.advice
+    };
+    const icon = iconMap[step.type] || ICONS.theory;
 
     contentHtml += `<div class="step-card active">`;
 
@@ -498,9 +526,9 @@ function renderStep(lessonId, stepIndex) {
         contentHtml += `</div><div id="stepFeedback" class="feedback-box" role="status" aria-live="polite"></div>`;
     } else {
         if (step.type === 'fact') {
-            contentHtml += `<div class="fact-box"><div class="fact-icon">💡</div><div class="fact-content"><h4>${step.label}</h4>${step.content}</div></div>`;
+            contentHtml += `<div class="fact-box"><div class="fact-icon">${ICONS.bulb}</div><div class="fact-content"><h4>${step.label}</h4>${step.content}</div></div>`;
         } else if (step.type === 'life') {
-            contentHtml += `<div class="advice-box"><div class="advice-icon">🌍</div><div class="advice-content"><h4>${step.label}</h4>${step.content}</div></div>`;
+            contentHtml += `<div class="advice-box"><div class="advice-icon">${ICONS.globe}</div><div class="advice-content"><h4>${step.label}</h4>${step.content}</div></div>`;
         } else {
             contentHtml += step.content;
         }
@@ -547,7 +575,7 @@ function answerStepQuiz(lessonId, stepIndex, selected, btn) {
     const fb = document.getElementById('stepFeedback');
     fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
     fb.innerHTML = `
-        <div class="feedback-icon">${isCorrect ? '✅' : '❌'}</div>
+        <div class="feedback-icon">${isCorrect ? ICONS.check : ICONS.cross}</div>
         <div class="feedback-text">
             <h4>${isCorrect ? t('correct') : t('wrong')}</h4>
             <p>${step.explanation}</p>
@@ -585,7 +613,7 @@ function nextStep() {
 }
 
 /* =========================================================
-   9. ТЕСТ ЛОГИКАСЫ (pre / post) — тіл ауысқанда сұрақтар да ауысады
+   10. ТЕСТ ЛОГИКАСЫ (pre / post) — тіл ауысқанда сұрақтар да ауысады
    ========================================================= */
 const quizData = {
     pre: {
@@ -730,7 +758,7 @@ function renderQuestion() {
         const isCorrect = alreadyAnswered === q.correct;
         fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
         fb.innerHTML = `
-            <div class="feedback-icon">${isCorrect ? '✅' : '❌'}</div>
+            <div class="feedback-icon">${isCorrect ? ICONS.check : ICONS.cross}</div>
             <div class="feedback-text">
                 <h4>${isCorrect ? t('correct') : t('wrong')}</h4>
                 <p>${q.explanation}</p>
@@ -765,7 +793,7 @@ function answerQuestion(selectedIndex, btn) {
     const fb = document.getElementById('feedback');
     fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
     fb.innerHTML = `
-        <div class="feedback-icon">${isCorrect ? '✅' : '❌'}</div>
+        <div class="feedback-icon">${isCorrect ? ICONS.check : ICONS.cross}</div>
         <div class="feedback-text">
             <h4>${isCorrect ? t('correct') : t('wrong')}</h4>
             <p>${q.explanation}</p>
@@ -817,8 +845,12 @@ function renderResult(score, total, level) {
         level = percent >= 80 ? 'advanced' : percent >= 50 ? 'intermediate' : 'beginner';
     }
 
-    document.getElementById('resEmoji').textContent =
-        level === 'advanced' ? '🏆' : level === 'intermediate' ? '👍' : '📚';
+    const iconMap = {
+        advanced: ICONS.trophy,
+        intermediate: ICONS.thumbs,
+        beginner: ICONS.bookBig
+    };
+    document.getElementById('resEmoji').innerHTML = iconMap[level] || ICONS.trophy;
     document.getElementById('resTitle').textContent = t('testDone');
     document.getElementById('resScore').textContent = `${t('scoreLabel')}: ${score} / ${total}`;
 
@@ -854,10 +886,9 @@ function sendToSheets(data) {
 }
 
 /* =========================================================
-   10. ҚОЛЖЕТІМДІЛІК: ЛУПА, ДАЛЬТОНИК, ДАУЫС
+   11. ҚОЛЖЕТІМДІЛІК: ЛУПА, ДАЛЬТОНИК, ДАУЫС
    ========================================================= */
 
-// ---------- ЛУПА (масштаб) ----------
 const zoomLevels = [1, 1.25, 1.5, 2];
 let currentZoomIndex = parseInt(localStorage.getItem('zoomIndex') || '0', 10);
 
@@ -878,7 +909,6 @@ function cycleZoom() {
     if (autoSpeak) speakText(t('zoomChanged') + ' ' + Math.round(zoomLevels[currentZoomIndex] * 100) + '%');
 }
 
-// ---------- ДАЛЬТОНИК РЕЖИМІ ----------
 const daltonModes = ['normal', 'deuteranopia', 'protanopia', 'tritanopia', 'high-contrast', 'grayscale'];
 const daltonLabels = {
     normal: { kk: 'Қалыпты', ru: 'Обычный', en: 'Normal' },
@@ -908,7 +938,6 @@ function cycleDalton() {
     }
 }
 
-// ---------- ДАУЫСПА ОҚУ ----------
 let autoSpeak = localStorage.getItem('autoSpeak') === 'true';
 let currentUtterance = null;
 
@@ -952,7 +981,7 @@ function addSpeakButtons() {
     if (stepContent && !stepContent.querySelector('.speak-btn')) {
         const btn = document.createElement('button');
         btn.className = 'speak-btn';
-        btn.innerHTML = '🔊 ' + t('listen');
+        btn.innerHTML = ICONS.speaker + t('listen');
         btn.onclick = () => {
             const text = stepContent.innerText.replace(/\s+/g, ' ').trim();
             speakText(text);
@@ -965,7 +994,7 @@ function addSpeakButtons() {
     if (testQ && testQ.parentElement && !testQ.parentElement.querySelector('.speak-btn')) {
         const btn = document.createElement('button');
         btn.className = 'speak-btn';
-        btn.innerHTML = '🔊 ' + t('listen');
+        btn.innerHTML = ICONS.speaker + t('listen');
         btn.onclick = () => {
             const q = testQ.textContent;
             const opts = Array.from(document.querySelectorAll('#testOptions .option-btn')).map((b, i) => `${String.fromCharCode(65 + i)}: ${b.innerText}`).join('. ');
@@ -981,7 +1010,7 @@ function addSpeakButtons() {
         const desc = card.querySelector('.card-desc')?.textContent || '';
         const btn = document.createElement('button');
         btn.className = 'speak-btn';
-        btn.innerHTML = '🔊';
+        btn.innerHTML = ICONS.speaker;
         btn.style.marginBottom = '0';
         btn.style.padding = '6px 12px';
         btn.style.fontSize = '0.9em';
@@ -1004,7 +1033,7 @@ function autoSpeakCurrentScreen() {
 }
 
 /* =========================================================
-   11. БЕТ ЖҮКТЕЛГЕНДЕ
+   12. БЕТ ЖҮКТЕЛГЕНДЕ
    ========================================================= */
 window.addEventListener('DOMContentLoaded', () => {
     document.documentElement.lang = currentLang;
