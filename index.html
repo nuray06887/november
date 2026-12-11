@@ -1074,91 +1074,84 @@
             document.getElementById('speakToggleBtn').classList.toggle('active', autoSpeak);
         }
 
-        // --- ЖАҢА ДАУЫС ФУНКЦИЯСЫ (Сөзді ерекшелеумен, 100% сенімді) ---
-        let isSpeaking = false;
-        let stopSpeaking = false;
+        // --- ЖАҢА СЕНІМДІ ДАУЫС ФУНКЦИЯСЫ ---
+        let currentUtterance = null;
 
         function speakText(text) {
             if (!window.speechSynthesis || !text) return;
             
+            // Барлық ескі оқуларды тоқтату
             window.speechSynthesis.cancel();
-            stopSpeaking = true;
-            setTimeout(() => { stopSpeaking = false; }, 100);
-
-            document.querySelectorAll('.word-highlight').forEach(el => el.classList.remove('word-highlight'));
-
-            // Мәтінді сөздерге бөлу (аралықтарын сақтай отырып)
-            const words = text.match(/\S+\s*/g) || [];
-            if (words.length === 0) return;
-
-            let currentIndex = 0;
-
-            function speakNextWord() {
-                if (stopSpeaking || currentIndex >= words.length) {
-                    setTimeout(() => {
-                        document.querySelectorAll('.word-highlight').forEach(el => el.classList.remove('word-highlight'));
-                    }, 1000);
-                    return;
+            
+            // Барлық ескі ерекшеліктерді тазалау
+            document.querySelectorAll('.word-highlight').forEach(el => {
+                const parent = el.parentNode;
+                if (parent) {
+                    parent.replaceChild(document.createTextNode(el.textContent), el);
+                    parent.normalize();
                 }
+            });
 
-                const word = words[currentIndex];
-                const utterance = new SpeechSynthesisUtterance(word);
-                const langMap = { kk: 'kk-KZ', ru: 'ru-RU', en: 'en-US' };
-                utterance.lang = langMap[currentLang] || 'kk-KZ';
-                utterance.rate = 0.9;
+            const utterance = new SpeechSynthesisUtterance(text);
+            const langMap = { kk: 'kk-KZ', ru: 'ru-RU', en: 'en-US' };
+            utterance.lang = langMap[currentLang] || 'kk-KZ'; 
+            utterance.rate = 0.9;
 
-                utterance.onstart = () => {
-                    highlightWordInDOM(word.trim());
-                };
+            utterance.onboundary = function(event) {
+                if (event.name === 'word') {
+                    document.querySelectorAll('.word-highlight').forEach(el => {
+                        el.classList.remove('word-highlight');
+                    });
+                    highlightTextInDOM(event.charIndex, event.charLength || 5, text);
+                }
+            };
 
-                utterance.onend = () => {
-                    currentIndex++;
-                    speakNextWord();
-                };
-
-                utterance.onerror = (e) => {
-                    console.warn("Дауыс қатесі:", e);
-                    currentIndex++;
-                    speakNextWord();
-                };
-
-                window.speechSynthesis.speak(utterance);
-            }
-
-            speakNextWord();
+            currentUtterance = utterance;
+            window.speechSynthesis.speak(utterance);
         }
 
-        // Нақты бір сөзді экраннан тауып, сары түспен ерекшелеу
-        function highlightWordInDOM(wordToFind) {
-            document.querySelectorAll('.word-highlight').forEach(el => el.classList.remove('word-highlight'));
-            if (!wordToFind) return;
+        function highlightTextInDOM(startIndex, length, originalText) {
+            let currentCharCount = 0;
+            let targetNode = null;
+            let localStartIndex = 0;
 
             // Тек көрінетін контейнерлерден іздеу
             const containers = document.querySelectorAll('.step-content, #testQuestionText, #testOptions, .hero-content, .home-content');
-            let found = false;
-
+            
             for (let container of containers) {
-                if (found) break;
-                
+                if (targetNode) break;
+
                 const walk = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
                 let node;
                 while (node = walk.nextNode()) {
-                    const index = node.nodeValue.indexOf(wordToFind);
-                    if (index !== -1) {
-                        try {
-                            const range = document.createRange();
-                            range.setStart(node, index);
-                            range.setEnd(node, index + wordToFind.length);
-
-                            const span = document.createElement('span');
-                            span.className = 'word-highlight';
-                            range.surroundContents(span);
-                            found = true;
-                            break;
-                        } catch (e) {
-                            // HTML тегтері кедергі жасаса, өткізіп жіберу
-                        }
+                    if (!node.nodeValue.trim()) continue;
+                    
+                    const nodeLength = node.nodeValue.length;
+                    if (currentCharCount + nodeLength >= startIndex) {
+                        targetNode = node;
+                        localStartIndex = startIndex - currentCharCount;
+                        break;
                     }
+                    currentCharCount += nodeLength;
+                }
+            }
+
+            if (targetNode) {
+                try {
+                    const range = document.createRange();
+                    let wordEnd = localStartIndex;
+                    while (wordEnd < targetNode.nodeValue.length && !/\s/.test(targetNode.nodeValue[wordEnd])) {
+                        wordEnd++;
+                    }
+
+                    range.setStart(targetNode, localStartIndex);
+                    range.setEnd(targetNode, wordEnd);
+
+                    const span = document.createElement('span');
+                    span.className = 'word-highlight';
+                    range.surroundContents(span);
+                } catch (e) {
+                    // HTML тегтері кедергі жасаса, өткізіп жіберу
                 }
             }
         }
