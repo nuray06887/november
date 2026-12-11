@@ -159,7 +159,6 @@
         body.zoom-150 { font-size: 33px; }
         body.zoom-200 { font-size: 44px; }
 
-        /* Дальтоник режимдері */
         body.mode-deuteranopia { --primary: #0055cc; --primary-light: #2277ee; --accent: #ffaa00; --success: #0077aa; --danger: #cc4400; }
         body.mode-protanopia { --primary: #0055aa; --primary-light: #2277cc; --accent: #ffbb00; --success: #0088bb; --danger: #cc3300; }
         body.mode-tritanopia { --primary: #aa0055; --primary-light: #cc2277; --accent: #00ccaa; --success: #009966; --danger: #cc0066; }
@@ -243,6 +242,11 @@
         .lesson-card.completed { background: rgba(236, 253, 245, 0.9); border: 3px solid var(--success); }
         .lesson-card.completed .card-tag { background: var(--success); color: white; }
         .lesson-card.completed .card-title { color: var(--success); }
+        .lesson-card.completed::after {
+            content: ''; position: absolute; top: 20px; right: 20px; width: 24px; height: 24px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: contain; background-repeat: no-repeat;
+        }
 
         .card-tag {
             display: inline-flex; align-items: center; gap: 6px; background: #e0e7ff;
@@ -253,8 +257,13 @@
         .card-desc { font-size: 1em; color: var(--text-light); margin-bottom: 20px; flex-grow: 1; }
         .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; color: var(--text-light); border-top: 2px solid var(--border); padding-top: 15px; }
         .card-author { display: flex; align-items: center; gap: 10px; }
-        .author-avatar { width: 36px; height: 36px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .author-avatar { width: 36px; height: 36px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8em; }
+        .lesson-card.completed .author-avatar { background: var(--success); }
         .card-badge { background: rgba(241, 245, 249, 0.8); padding: 6px 12px; border-radius: 6px; font-weight: 700; }
+        .reset-card-btn { display: none; background: transparent; border: 2px solid transparent; color: var(--success); font-size: 1.1em; cursor: pointer; padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+        .lesson-card.completed .reset-card-btn { display: block; }
+        .reset-card-btn:hover { background: rgba(185, 28, 28, 0.1); color: var(--danger); border-color: var(--danger); }
+        .reset-card-btn svg { display: block; }
 
         /* ================= ОҚУ ИНТЕРФЕЙСІ ================= */
         .course-header {
@@ -700,6 +709,40 @@
                     q3: ["13-МИНИ-ТЕСТ", "Бекіту", "ЖИ-дің басты ерекшелігі неде?", ["Тек математикалық есептер шығарады", "Деректерден үйреніп, шешім қабылдай алады", "Адам сияқты сезінеді", "Тек интернетте жұмыс істейді"], 1, "ЖИ-дің басты ерекшелігі — деректерді талдап, одан үйреніп, шешім қабылдай алады."],
                     s14: ["14-КЕҢЕС", "Алғашқы ереже", "<p>ЖИ — бұл құрал. Ол сіздің орныңызды баспайды. Ол тек сізге көмектеседі. Бірақ, оның айтқанын 100% дұрыс деп қабылдамаңыз.</p>"],
                     q4: ["15-ҚОРЫТЫНДЫ ТЕСТ", "Біліміңізді тексеріңіз", "«Тар ЖИ» (Narrow AI) дегеніміз не?", ["Адам сияқты кез келген нәрсені істей алатын ЖИ", "Тек бір нақты тапсырманы орындауға маманданған ЖИ", "ЖИ-сіз жұмыс істейтін компьютер", "Тек сурет салатын бағдарлама"], 1, "Тар ЖИ — нақты бір ғана тапсырманы орындауға арналған ЖИ."]
+                },
+                ru: {
+                    s1: ["1-ВВЕДЕНИЕ", "Мир искусственного интеллекта", "<p><strong>Искусственный интеллект (ИИ)</strong> — это совокупность компьютерных систем и программ, способных выполнять задачи, требующие человеческого интеллекта. Это не просто калькулятор, он может самостоятельно анализировать данные и находить закономерности.</p>"],
+                    s2: ["2-ТЕОРИЯ", "Узкий ИИ и Общий ИИ", "<p>ИИ делится на две большие категории:</p><ul><li><strong>Узкий ИИ (Narrow AI):</strong> ИИ, который мы используем сегодня. Он специализируется на одной конкретной задаче.</li><li><strong>Общий ИИ (General AI):</strong> Гипотетический ИИ, способный выполнять любые задачи как человек. Пока существует только в научной фантастике.</li></ul>"],
+                    s3: ["3-ИНТЕРЕСНЫЙ ФАКТ", "История термина", "<p>Термин «искусственный интеллект» предложил Джон Маккарти в 1955 году. В 1956 году на Дартмутской конференции была показана первая программа ИИ — «Logic Theorist».</p>"],
+                    s4: ["4-ТЕОРИЯ", "Как работает ИИ?", "<p>Основные направления ИИ: Машинное обучение (обучение на данных), Нейронные сети (имитация мозга), Обработка естественного языка (понимание языка), Компьютерное зрение (распознавание изображений).</p>"],
+                    s5: ["5-ПРИМЕР ИЗ ЖИЗНИ", "Пример для учителей", "<p>Учителю нужно составить тест для 100 студентов. Он просит ИИ: «Составь план из 20 тестовых вопросов по этой теме». ИИ за 5 минут даёт готовый вариант.</p>"],
+                    q1: ["6-МИНИ-ТЕСТ", "Закрепление", "К какой категории относится ИИ, который мы используем сегодня?", ["Узкий ИИ (Narrow AI)", "Общий ИИ (General AI)", "Супер ИИ (Super AI)", "Естественный интеллект"], 0, "Сегодня мы используем только Узкий ИИ."],
+                    s7: ["7-ПРИМЕР ИЗ ЖИЗНИ", "ИИ в повседневной жизни", "<p>Вы открыли глаза. Телефон сообщил погоду. Карта предложила объезд пробки. YouTube выбрал видео, которые вам нравятся. Всё это — ИИ.</p>"],
+                    s8: ["8-ТЕОРИЯ", "Машинное обучение", "<p>Машинное обучение — самый распространённый вид ИИ. Вы не пишете компьютеру точные правила, он учится сам, просматривая тысячи примеров.</p>"],
+                    s9: ["9-ТЕОРИЯ", "Нейронные сети", "<p>Это сложная система, имитирующая работу человеческого мозга. Она работает через миллионы связей. Системы вроде ChatGPT основаны на нейронных сетях.</p>"],
+                    q2: ["10-МИНИ-ТЕСТ", "Закрепление", "Как называется тип ИИ, имитирующий человеческий мозг?", ["Машинное обучение", "Нейронные сети", "Компьютерное зрение", "Обработка естественного языка"], 1, "Нейронные сети созданы по подобию структуры человеческого мозга."],
+                    s11: ["11-ПРИМЕР ИЗ ЖИЗНИ", "Сфера образования", "<p>Если студент не понял сложную тему, он может попросить ИИ объяснить простым языком. Это как личный наставник.</p>"],
+                    s12: ["12-ТЕОРИЯ", "Отношение к ИИ", "<p>Не стоит бояться ИИ. Он — наш помощник. Но при использовании нужно быть осторожным.</p>"],
+                    q3: ["13-МИНИ-ТЕСТ", "Закрепление", "В чём главная особенность ИИ?", ["Решает только математические задачи", "Учится на данных и может принимать решения", "Чувствует как человек", "Работает только в интернете"], 1, "Главная особенность ИИ — анализировать данные, учиться на них и принимать решения."],
+                    s14: ["14-СОВЕТ", "Первое правило", "<p>ИИ — это инструмент. Он не заменит вас. Он только помогает. Но не принимайте всё, что он говорит, за 100% правду.</p>"],
+                    q4: ["15-ИТОГОВЫЙ ТЕСТ", "Проверьте знания", "Что такое «Узкий ИИ» (Narrow AI)?", ["ИИ, способный делать всё как человек", "ИИ, специализирующийся на одной конкретной задаче", "Компьютер без ИИ", "Программа только для рисования"], 1, "Узкий ИИ предназначен для выполнения одной конкретной задачи."]
+                },
+                en: {
+                    s1: ["1-INTRODUCTION", "The World of Artificial Intelligence", "<p><strong>Artificial Intelligence (AI)</strong> is a set of computer systems and programs capable of performing tasks that require human intelligence. It's not just a calculator — it can independently analyze data and find patterns.</p>"],
+                    s2: ["2-THEORY", "Narrow AI and General AI", "<p>AI is divided into two major categories:</p><ul><li><strong>Narrow AI:</strong> The AI we use today. It specializes in one specific task.</li><li><strong>General AI:</strong> A hypothetical AI capable of performing any task like a human. So far only in science fiction.</li></ul>"],
+                    s3: ["3-INTERESTING FACT", "History of the Term", "<p>The term 'artificial intelligence' was proposed by John McCarthy in 1955. In 1956, at the Dartmouth Conference, the first AI program — 'Logic Theorist' — was demonstrated.</p>"],
+                    s4: ["4-THEORY", "How Does AI Work?", "<p>Main areas of AI: Machine Learning (learning from data), Neural Networks (brain imitation), Natural Language Processing (understanding language), Computer Vision (image recognition).</p>"],
+                    s5: ["5-REAL-LIFE EXAMPLE", "Example for Teachers", "<p>A teacher needs to create a test for 100 students. They ask AI: 'Create a plan of 20 test questions on this topic.' AI gives a ready version in 5 minutes.</p>"],
+                    q1: ["6-MINI-TEST", "Consolidation", "Which category does the AI we use today belong to?", ["Narrow AI", "General AI", "Super AI", "Natural Intelligence"], 0, "Today we use only Narrow AI."],
+                    s7: ["7-REAL-LIFE EXAMPLE", "AI in Daily Life", "<p>You opened your eyes. Your phone told you the weather. The map suggested a bypass around the traffic jam. YouTube picked videos you like. All of this is AI.</p>"],
+                    s8: ["8-THEORY", "Machine Learning", "<p>Machine Learning is the most common type of AI. You don't write exact rules for the computer — it learns by looking at thousands of examples.</p>"],
+                    s9: ["9-THEORY", "Neural Networks", "<p>This is a complex system imitating the work of the human brain. It works through millions of connections. Systems like ChatGPT are based on neural networks.</p>"],
+                    q2: ["10-MINI-TEST", "Consolidation", "What is the type of AI that imitates the human brain called?", ["Machine Learning", "Neural Networks", "Computer Vision", "Natural Language Processing"], 1, "Neural networks are built to mimic the structure of the human brain."],
+                    s11: ["11-REAL-LIFE EXAMPLE", "Education Sphere", "<p>If a student doesn't understand a difficult topic, they can ask AI to explain it in simple language. It's like a personal tutor.</p>"],
+                    s12: ["12-THEORY", "Attitude to AI", "<p>Don't be afraid of AI. It's our helper. But be careful when using it.</p>"],
+                    q3: ["13-MINI-TEST", "Consolidation", "What is the main feature of AI?", ["Solves only math problems", "Learns from data and can make decisions", "Feels like a human", "Works only on the internet"], 1, "The main feature of AI is analyzing data, learning from it and making decisions."],
+                    s14: ["14-ADVICE", "First Rule", "<p>AI is a tool. It won't replace you. It only helps. But don't take everything it says as 100% truth.</p>"],
+                    q4: ["15-FINAL TEST", "Check Your Knowledge", "What is 'Narrow AI'?", ["AI capable of doing everything like a human", "AI specialized in one specific task", "A computer without AI", "A program only for drawing"], 1, "Narrow AI is designed to perform one specific task."]
                 }
             }[lang];
             return [
